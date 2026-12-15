@@ -1,0 +1,10 @@
+.hr-dashboard { max-width: 860px; margin: 34px auto; padding: clamp(28px, 6vw, 56px); text-align: left; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+.header { margin-bottom: 28px; }
+.header h2 { margin: 0 0 10px; color: var(--ink); font-size: clamp(24px, 4vw, 32px); font-weight: 600; }
+.description { margin: 0; color: var(--muted); font-size: 15px; }
+.actions { display: flex; gap: 12px; }
+.btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 20px; border: 0; border-radius: 7px; font-weight: 500; transition: background .18s ease, transform .18s ease; }
+.btn-create { color: #fff; background: var(--brand); }
+.btn-create:hover { background: var(--brand-dark); transform: translateY(-1px); }
+.btn span.action-icon { font-size: 18px; }
+@media (max-width: 600px) { .hr-dashboard { margin: 12px auto; padding: 26px 20px; } .actions, .btn { width: 100%; } }

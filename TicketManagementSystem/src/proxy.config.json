@@ -1,0 +1,7 @@
+{
+    "/api": {
+      "target": "http://localhost:51140",
+      "secure": false
+    }
+  }
+  

@@ -1,0 +1,68 @@
+<div class="ticket-form-container">
+  <mat-card class="ticket-form-card">
+    <mat-card-title>{{ isEditMode ? 'Edit Ticket' : 'Create Ticket' }}</mat-card-title>
+
+    <mat-card-content>
+      <!-- Employee Information Display -->
+      <div class="row-container">
+        <mat-form-field appearance="fill" class="compact-field">
+          <mat-label>Employee Name</mat-label>
+          <input matInput [value]="ticket.employeeName" disabled />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="compact-field">
+          <mat-label>Employee Code</mat-label>
+          <input matInput [value]="ticket.employeeCode" disabled />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="compact-field">
+          <mat-label>Position</mat-label>
+          <input matInput [value]="ticket.position" disabled />
+        </mat-form-field>
+      </div>
+
+      <div class="row-container">
+        <mat-form-field appearance="fill" class="compact-field">
+          <mat-label>Priority</mat-label>
+          <mat-select [(ngModel)]="ticket.priority" name="priority" required disabled>
+            <mat-option value="Low">Low</mat-option>
+            <mat-option value="Medium">Medium</mat-option>
+            <mat-option value="High">High</mat-option>
+          </mat-select>
+        </mat-form-field>
+      
+        <mat-form-field appearance="fill" class="compact-field">
+          <mat-label>Status</mat-label>
+          <mat-select [(ngModel)]="ticket.status" name="status" required disabled>
+            <mat-option value="Open">Open</mat-option>
+            <mat-option value="In Progress">In Progress</mat-option>
+            <mat-option value="Closed">Closed</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Ticket Form -->
+      <form (ngSubmit)="saveTicket()">
+        <mat-form-field appearance="fill" class="full-width-field">
+          <mat-label>Title</mat-label>
+          <input matInput [(ngModel)]="ticket.title" name="title" placeholder="Enter ticket title" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width-field">
+          <mat-label>Description</mat-label>
+          <textarea matInput [(ngModel)]="ticket.description" name="description" placeholder="Enter ticket description" required></textarea>
+        </mat-form-field>
+
+        <!-- Button Container for Save and Cancel -->
+        <div class="button-container">
+          <button mat-raised-button color="primary" type="submit">
+            {{ isEditMode ? 'Update Ticket' : 'Create Ticket' }}
+          </button>
+          <button mat-raised-button color="warn" type="button" (click)="cancel()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

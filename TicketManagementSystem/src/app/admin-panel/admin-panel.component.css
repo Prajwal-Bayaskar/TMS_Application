@@ -1,0 +1,156 @@
+/* General container for the dashboard */
+.system-admin-container {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+    margin-top: 2rem;
+    text-align: center;
+  }
+  
+  /* Title styling */
+  .dashboard-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #333;
+  }
+  
+  /* Button container styling */
+  .dashboard-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  /* Button styling */
+  .dashboard-btn {
+    min-width: 200px;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    background-color: #0056b3; /* Softer, deeper blue */
+    color: white; /* Ensure text is visible */
+    border: none; /* Remove default border */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Slight shadow for effect */
+    transition: all 0.3s ease;
+  }
+  
+  /* Button hover effect */
+  .dashboard-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    background-color: #004085; /* Darker blue on hover */
+  }
+  
+  /* Active state */
+  .dashboard-btn:active {
+    transform: translateY(0); /* Remove translation effect when clicked */
+    background-color: #003366; /* Deepest blue for active state */
+  }
+  
+  /* Section title */
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+  
+  /* Table styling */
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; /* Smooth table corners */
+  }
+  
+  .custom-table th,
+  .custom-table td {
+    padding: 12px 20px;
+    text-align: left;
+  }
+  
+  .custom-table th {
+    background-color: #f2f2f2;
+    font-weight: 600;
+    text-transform: uppercase; /* Make headers more distinct */
+    color: #555;
+  }
+  
+  .custom-table td {
+    background-color: #fafafa;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+  }
+  
+  .custom-table tr:hover {
+    background-color: #eaf1f8;
+  }
+  
+  /* Action buttons for user and ticket management */
+  mat-stroked-button {
+    background-color: #800000; /* Maroon color for action buttons */
+    color: white;
+    border: 1px solid #800000;
+    font-size: 14px;
+    border-radius: 4px;
+    padding: 6px 12px;
+    transition: background-color 0.3s ease, border 0.3s ease;
+    margin: 0.5rem;
+  }
+  
+  /* Hover effect for action buttons */
+  mat-stroked-button:hover {
+    background-color: #b30000;
+    color: white;
+    border: 1px solid #b30000;
+  }
+  
+  /* Responsive styling */
+  @media (max-width: 768px) {
+    .dashboard-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .dashboard-btn {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  
+    .custom-table th,
+    .custom-table td {
+      font-size: 14px;
+      padding: 10px 15px;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .system-admin-container {
+      padding: 10px;
+    }
+  
+    .dashboard-title {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+  
+    .custom-table th,
+    .custom-table td {
+      font-size: 12px;
+      padding: 8px 10px;
+    }
+  
+    mat-stroked-button {
+      font-size: 13px;
+      padding: 5px 10px;
+    }
+  }
+  

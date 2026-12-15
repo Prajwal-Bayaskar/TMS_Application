@@ -1,0 +1,21 @@
+.dashboard-page { max-width: 1120px; margin: 0 auto; }
+.dashboard-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 8px 0 30px; }
+.eyebrow { margin: 0 0 8px; color: var(--brand); font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+h1 { margin: 0; color: var(--ink); font-size: clamp(27px, 4vw, 36px); line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+.dashboard-intro { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.welcome-mark { width: 64px; height: 64px; flex: 0 0 64px; display: grid; place-items: center; border-radius: 18px; color: var(--brand); background: #e9f0ff; }
+.welcome-mark mat-icon { width: 30px; height: 30px; font-size: 30px; }
+.dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dashboard-card { min-height: 116px; display: flex; align-items: center; gap: 16px; padding: 22px; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 14px rgba(28, 51, 84, .035); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.dashboard-card:hover, .dashboard-card:focus { transform: translateY(-2px); border-color: #c8d7f3; box-shadow: var(--shadow); outline: none; }
+.card-icon { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 12px; color: #2855a6; background: #edf3ff; }
+.card-icon mat-icon { font-size: 23px; }
+.card-icon.people { color: #237457; background: #e7f5ef; }
+.card-icon.hr { color: #8055a4; background: #f2ebf8; }
+.card-icon.history { color: #a45e26; background: #fff2e5; }
+.card-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.card-copy strong { font-size: 15px; font-weight: 600; }
+.card-copy small { max-width: 380px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.card-arrow { color: #98a7bb; font-size: 20px; }
+@media (max-width: 680px) { .dashboard-grid { grid-template-columns: 1fr; gap: 12px; } .dashboard-heading { margin-top: 0; } }
+@media (max-width: 420px) { .welcome-mark { display: none; } .dashboard-card { gap: 12px; padding: 17px 14px; } .card-icon { width: 42px; height: 42px; flex-basis: 42px; } }

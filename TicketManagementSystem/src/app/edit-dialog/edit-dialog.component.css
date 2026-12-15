@@ -1,0 +1,130 @@
+/* ===== Dialog Layout ===== */
+mat-dialog-container {
+  width: 100%;
+  max-width: 500px;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Title ===== */
+mat-dialog-title {
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* ===== Form Container ===== */
+mat-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+}
+
+/* ===== Form Fields ===== */
+mat-form-field {
+  width: 100%;
+}
+
+mat-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+input.mat-input-element,
+textarea.mat-input-element {
+  font-size: 15px;
+  padding: 10px;
+}
+
+mat-select {
+  font-size: 15px;
+}
+
+/* ===== Error Styles ===== */
+mat-error {
+  color: #e53935;
+  font-size: 13px;
+}
+
+mat-form-field.ng-invalid.ng-touched {
+  --mat-mdc-form-field-outline-color: #e53935;
+}
+
+/* ===== Actions ===== */
+mat-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ===== Buttons ===== */
+button.mat-button,
+button.mat-raised-button {
+  font-size: 15px;
+  padding: 8px 20px;
+  border-radius: 4px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Save Button */
+button.mat-raised-button[color="primary"] {
+  background-color: #4CAF50;
+  color: white;
+}
+
+button.mat-raised-button[color="primary"]:hover {
+  background-color: #43a047;
+}
+
+/* Cancel Button */
+button.mat-button {
+  color: #e53935;
+}
+
+button.mat-button:hover {
+  background-color: rgba(229, 57, 53, 0.1);
+  color: #c62828;
+}
+
+/* Disabled Save Button */
+button.mat-raised-button[disabled] {
+  background-color: #e0e0e0;
+  color: #9e9e9e;
+  cursor: not-allowed;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  mat-dialog-container {
+    width: 95%;
+    padding: 16px;
+  }
+
+  mat-dialog-title {
+    font-size: 20px;
+  }
+
+  mat-dialog-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* ===== Focus Styles ===== */
+input:focus,
+textarea:focus,
+mat-select:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}

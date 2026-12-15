@@ -1,0 +1,127 @@
+<div class="container mt-5">
+  <h2 class="mb-4">Create New User</h2>
+
+  <!-- Form -->
+  <form [formGroup]="createUserForm" (ngSubmit)="onSubmit()">
+    
+    <!-- Username -->
+    <div class="form-group mb-3">
+      <label for="Username" class="form-label">Username</label>
+      <input
+        id="Username"
+        type="text"
+        class="form-control"
+        formControlName="Username"
+        placeholder="Enter username"
+      />
+      <div *ngIf="username?.touched && username?.invalid" class="text-danger">
+        Username is required and must be at least 4 characters.
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group mb-3">
+      <label for="PasswordHash" class="form-label">Password</label>
+      <input
+        id="PasswordHash"
+        type="password"
+        class="form-control"
+        formControlName="PasswordHash"
+        placeholder="Enter password"
+      />
+      <div *ngIf="password?.touched && password?.invalid" class="text-danger">
+        Password is required and must be at least 6 characters.
+      </div>
+    </div>
+
+    <!-- Employee Name -->
+    <div class="form-group mb-3">
+      <label for="EmployeeName" class="form-label">Employee Name</label>
+      <input
+        id="EmployeeName"
+        type="text"
+        class="form-control"
+        formControlName="EmployeeName"
+        placeholder="Enter full name"
+      />
+      <div *ngIf="employeeName?.touched && employeeName?.invalid" class="text-danger">
+        Employee name is required.
+      </div>
+    </div>
+
+    <!-- Position -->
+    <div class="form-group mb-3">
+      <label for="Position" class="form-label">Position</label>
+      <select
+        id="Position"
+        class="form-select"
+        formControlName="Position"
+      >
+        <option value="">Select Position</option>
+        <option value="Higher Management">Higher Management</option>
+        <option value="Manager">Manager</option>
+        <option value="Developer">Developer</option>
+        <option value="Trainee">Trainee</option>
+      </select>
+      <div *ngIf="position?.touched && position?.invalid" class="text-danger">
+        Position is required.
+      </div>
+    </div>
+
+    <!-- Role -->
+    <div class="form-group mb-3">
+      <label for="Role" class="form-label">Role</label>
+      <select
+        id="Role"
+        class="form-select"
+        formControlName="Role">
+        <option *ngFor="let role of availableRoles" [value]="role">{{ role }}</option>
+      </select>
+      <div *ngIf="role?.touched && role?.invalid" class="text-danger">
+        Role is required.
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group mb-3">
+      <label for="Email" class="form-label">Email</label>
+      <input
+        id="Email"
+        type="email"
+        class="form-control"
+        formControlName="Email"
+        placeholder="Enter email"
+      />
+      <div *ngIf="email?.touched && email?.invalid" class="text-danger">
+        A valid email is required.
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group mb-3">
+      <label for="Phone" class="form-label">Phone</label>
+      <input
+        id="Phone"
+        type="text"
+        class="form-control"
+        formControlName="Phone"
+        placeholder="Enter phone number"
+      />
+      <div *ngIf="phone?.touched && phone?.invalid" class="text-danger">
+        Phone number is required.
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="button-container">
+      <button mat-raised-button color="primary" type="submit" [disabled]="createUserForm.invalid">
+        Create User
+      </button>
+      <button mat-raised-button color="warn" type="button" (click)="onCancel()">
+        Cancel
+      </button>
+    </div>
+    
+    
+  </form>
+</div>

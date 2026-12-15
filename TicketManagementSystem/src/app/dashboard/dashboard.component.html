@@ -1,0 +1,42 @@
+<section class="dashboard-page">
+  <header class="dashboard-heading">
+    <div>
+      <p class="eyebrow">WORKSPACE</p>
+      <h1>Ticket Management</h1>
+      <p class="dashboard-intro">Choose an area to continue managing your requests and team.</p>
+    </div>
+    <span class="welcome-mark"><mat-icon>support_agent</mat-icon></span>
+  </header>
+
+  <div class="dashboard-grid">
+    <a *ngIf="authService.isHR() || authService.isAdmin()" routerLink="/create-user" class="dashboard-card">
+      <span class="card-icon people"><mat-icon>person_add</mat-icon></span>
+      <span class="card-copy"><strong>Create employee</strong><small>Add a team member and set up their access.</small></span>
+      <mat-icon class="card-arrow">arrow_forward</mat-icon>
+    </a>
+
+    <a *ngIf="authService.isAdmin() || authService.isHR() || isUser()" routerLink="/ticket-form" class="dashboard-card">
+      <span class="card-icon ticket"><mat-icon>confirmation_number</mat-icon></span>
+      <span class="card-copy"><strong>Create a ticket</strong><small>Submit a request and share the details with your team.</small></span>
+      <mat-icon class="card-arrow">arrow_forward</mat-icon>
+    </a>
+
+    <a *ngIf="authService.isHR()" routerLink="/hr-panel" class="dashboard-card">
+      <span class="card-icon hr"><mat-icon>groups</mat-icon></span>
+      <span class="card-copy"><strong>HR workspace</strong><small>Open employee support tools and resources.</small></span>
+      <mat-icon class="card-arrow">arrow_forward</mat-icon>
+    </a>
+
+    <a *ngIf="isSystemAdmin() || isAdmin()" routerLink="/system-admin-panel" class="dashboard-card">
+      <span class="card-icon manage"><mat-icon>admin_panel_settings</mat-icon></span>
+      <span class="card-copy"><strong>Manage tickets and users</strong><small>Review records, update ticket status, and manage access.</small></span>
+      <mat-icon class="card-arrow">arrow_forward</mat-icon>
+    </a>
+
+    <a *ngIf="isUser()" routerLink="/my-tickets" class="dashboard-card">
+      <span class="card-icon history"><mat-icon>history</mat-icon></span>
+      <span class="card-copy"><strong>My ticket history</strong><small>Check the status and priority of your requests.</small></span>
+      <mat-icon class="card-arrow">arrow_forward</mat-icon>
+    </a>
+  </div>
+</section>

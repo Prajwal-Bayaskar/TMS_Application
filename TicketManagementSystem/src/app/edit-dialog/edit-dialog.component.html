@@ -1,0 +1,74 @@
+<h1 mat-dialog-title>Edit {{ data.entityType | titlecase }}</h1>
+<div mat-dialog-content>
+  <form #editForm="ngForm">
+
+    <!-- User Form Section -->
+    <div *ngIf="data.entityType === 'user'">
+      <mat-form-field appearance="fill">
+        <mat-label>Employee Name</mat-label>
+        <input matInput [(ngModel)]="editedEntity.EmployeeName" name="employeeName" required #employeeName="ngModel">
+        <mat-error *ngIf="employeeName.invalid && employeeName.touched">Employee Name is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="editedEntity.Email" name="email" required email #email="ngModel">
+        <mat-error *ngIf="email.invalid && email.touched">Valid Email is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Phone</mat-label>
+        <input matInput [(ngModel)]="editedEntity.Phone" name="phone" required #phone="ngModel">
+        <mat-error *ngIf="phone.invalid && phone.touched">Phone number is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Position</mat-label>
+        <input matInput [(ngModel)]="editedEntity.Position" name="position" required #position="ngModel">
+        <mat-error *ngIf="position.invalid && position.touched">Position is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Role</mat-label>
+        <mat-select [(ngModel)]="editedEntity.Role" name="role" required #role="ngModel">
+          <mat-option value="user">User</mat-option>
+          <mat-option value="admin">Admin</mat-option>
+          <mat-option value="systemadmin">System Admin</mat-option>
+          <mat-option value="hr">HR</mat-option>
+        </mat-select>
+        <mat-error *ngIf="role.invalid && role.touched">Role is required.</mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Ticket Form Section -->
+    <div *ngIf="data.entityType === 'ticket'">
+      <mat-form-field appearance="fill">
+        <mat-label>Title</mat-label>
+        <input matInput [(ngModel)]="editedEntity.TicketTitle" name="title" required #title="ngModel">
+        <mat-error *ngIf="title.invalid && title.touched">Title is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Description</mat-label>
+        <textarea matInput [(ngModel)]="editedEntity.Description" name="description" required #description="ngModel"></textarea>
+        <mat-error *ngIf="description.invalid && description.touched">Description is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Priority</mat-label>
+        <mat-select [(ngModel)]="editedEntity.Priority" name="priority" required #priority="ngModel">
+          <mat-option value="Low">Low</mat-option>
+          <mat-option value="Medium">Medium</mat-option>
+          <mat-option value="High">High</mat-option>
+        </mat-select>
+        <mat-error *ngIf="priority.invalid && priority.touched">Priority is required.</mat-error>
+      </mat-form-field>
+    </div>
+
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSave()" [disabled]="editForm.invalid">Save</button>
+</div>

@@ -1,0 +1,12 @@
+.container { max-width: 820px; margin: 0 auto; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
+.container h2 { margin: 0 0 26px; padding: 0 0 16px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 25px; font-weight: 600; }
+.form-group { margin-bottom: 17px; }
+.form-label { display: block; margin-bottom: 6px; color: #3c4d65; font-size: 13px; font-weight: 600; }
+.form-control, .form-select { display: block; width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid #d8e0eb; border-radius: 6px; outline: none; color: var(--ink); background: #fff; font-size: 14px; transition: border-color .15s ease, box-shadow .15s ease; }
+.form-control:focus, .form-select:focus { border-color: #8aa9df; box-shadow: 0 0 0 3px rgba(40, 85, 166, .1); }
+.text-danger { display: block; margin-top: 5px; color: #b63e48; font-size: 12px; }
+.button-container { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+.button-container button { min-width: 120px; min-height: 42px; }
+.button-container button[color="primary"] { color: #fff; background: var(--brand); }
+.button-container button[color="warn"] { color: #59677c; background: #f1f4f8; }
+@media (max-width: 600px) { .container { padding: 22px 17px; } .button-container { flex-direction: column-reverse; } .button-container button { width: 100%; } }

@@ -1,0 +1,19 @@
+<mat-toolbar class="app-toolbar">
+  <a class="brand" routerLink="/dashboard" aria-label="OMFYS Ticket Management home">
+    <span class="brand-mark"><mat-icon>support_agent</mat-icon></span>
+    <span class="brand-copy"><strong>OMFYS</strong><small>Ticket Management</small></span>
+  </a>
+
+  <span class="toolbar-spacer"></span>
+
+  <nav class="toolbar-nav" *ngIf="authService.isLoggedIn()" aria-label="Main navigation">
+    <a mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</a>
+    <a mat-button routerLink="/admin" routerLinkActive="active-link" *ngIf="authService.isAdmin()">Admin</a>
+    <span class="user-role">{{ authService.getUserRole() }}</span>
+    <button mat-stroked-button class="logout-button" (click)="logout()">Sign out</button>
+  </nav>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet></router-outlet>
+</main>

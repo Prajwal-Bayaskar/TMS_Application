@@ -1,0 +1,20 @@
+<div *ngIf="errorMessage" class="error-message">
+  <p>{{ errorMessage }}</p>
+</div>
+
+<div *ngIf="tickets.length > 0" class="ticket-list">
+  <h2>Your Ticket History</h2>
+  <div *ngFor="let ticket of tickets" class="ticket">
+    <div class="ticket-field"><strong>ID:</strong> {{ ticket.Id }}</div>
+    <div class="ticket-field"><strong>Title:</strong> {{ ticket.Title }}</div>
+    <!-- <div class="ticket-field"><strong>Description:</strong>{{ticket.Description}}</div> -->
+    <div class="ticket-field"><strong>Status:</strong> {{ ticket.Status }}</div>
+    <div class="ticket-field"><strong>Priority:</strong> {{ ticket.Priority }}</div>
+
+  </div>
+</div>
+
+
+<div *ngIf="tickets.length === 0 && !errorMessage" class="no-tickets">
+  <p>You have no tickets yet.</p>
+</div>
